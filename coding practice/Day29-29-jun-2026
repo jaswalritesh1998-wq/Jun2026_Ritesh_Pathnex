@@ -1,0 +1,253 @@
+Day 1-2 L1 and L2 
+ansible day-1
+--- 
+name: Install Nginx on Pathnex server 
+hosts: all 
+become: yes 
+
+task:
+name: Install nginx 
+yum:
+name: nginx 
+state: present 
+
+
+terraform task  - create EC2(c5.xlarge)
+provider "aws"
+{ region = "us-east-1"}
+
+resourse"aws_instance" "pathnexEC2"
+{
+ami= "ami-0abcd1234abc1234" insatnce_type = 
+"c5.xlarge"
+
+tags = { Name = "pathnex-EC2"}
+}
+
+kubernetes task - Create Mginx Pod 
+apiVersion:v1 
+kind: pod 
+metadata: 
+name: Pathnex -pod 
+spec: 
+containers: 
+- name: web 
+image: nginx:latest 
+ports: - conitanersPort:80
+
+shell script - Print dataecho & hostname 
+#!/bin/bash echo "Date:(data)"echo" hostname:(hostname)
+
+jekins 
+pipleine{
+ agent any 
+ {
+ stages (checkout)
+ { steps {
+    git branch: 'main', url: 'https://.git'
+ }
+  stage (list files)
+  {
+    sh 'ls -la'
+  }
+ }
+}
+
+stages:
+  - checkout
+
+git-checkout:
+  stage: checkout
+  script:
+    - git clone https://github.com/Pathnex/sample-java-app.git
+    - cd sample-java-app
+    - ls -la
+
+    day-2 L1 
+    ansible 
+    --- 
+    name : insatll and enable niginx 
+    host: all 
+    become: yes 
+
+    task:
+    name: install ninginx 
+    yum: 
+    name ; niginx
+    state: present 
+
+
+    name: enable niginx
+    service:
+    name: niginx 
+    state : started 
+    enable: yes 
+
+    terraform
+    provider "aws" {region = "us-east-1"}
+
+    resourse "aws_insatnce" "demo"{
+    ami = "mi-0abcd1234abcd1234"
+    instance type = t3.micro
+    subnet = aws_subnet.public.id
+    keypair = aws_key_pair.mykey.key_name
+    vpc  = [aws_security_group.web.id]
+    
+    tags = { name = "pathnex-server"
+    enviroment = "traning"
+    }
+    }
+
+    pipeline {
+    agent any
+   tools {
+        maven 'Maven-3.8.1'
+        jdk 'JDK-17'
+    }
+    stages {
+    stage('Checkout') {
+    steps {
+     git url: 'https://github.com/Pathnex/sample-java-app.git'
+     }
+    }
+    stage('Compile') {
+    steps {
+     sh 'mvn clean compile'
+    }
+    }
+    stage('Test') {
+    steps {
+     sh 'mvn test'
+     }
+    }
+    stage('Package') {
+    steps {
+    sh 'mvn package'
+   }
+    }
+  }
+}
+
+image: maven:3.8.6-openjdk-17
+stages:
+  - checkout
+  - compile
+  - test
+  - package
+
+checkout:
+stage: checkout
+script:
+- git clone https://github.com/Pathnex/sample-java-app.git- cd sample-java-app
+- ls -la
+
+compile:
+stage: compile
+script:
+- git clone https://github.com/Pathnex/sample-java-app.git
+- cd sample-java-app
+- mvn clean compile
+
+test:
+stage: test
+script:
+- git clone https://github.com/Pathnex/sample-java-app.git
+- cd sample-java-app
+- mvn test
+
+package:
+stage: package
+script:
+- git clone https://github.com/Pathnex/sample-java-app.git
+- cd sample-java-app
+ - mvn package
+
+ day 1 L2 
+ ---
+ - name Install Niginx on pathnex server  
+ Host: all 
+ become: yes 
+
+ task: 
+ - name : Install Nginx 
+ yum: 
+ name: nginx 
+ state: present 
+
+ docker 
+ docker run ubumtu echo "hello pathnex" 
+
+ docker file 
+ FROM node:19 
+ WORKDIR user/rj/node
+ COPY . . 
+ EXPOSE 3000
+ RUN   npm Install
+ CMD  ["npm","start"]
+
+ day 2  L2 
+ansibile - insatll & Enable Nginx
+---
+name: Install and start enable 
+tasks: 
+yum:
+name: niginx
+state: present
+
+name: start niginx
+service:
+name: niginx
+state: started 
+enable: yes 
+
+terraform Ec2 with tags (r5.2xlarge)
+provider "aws" {
+region = "us-east-1"
+}
+
+resourse "aws_insatnce" "pathnatEC2"
+{
+ami = "mi-0abcd1234abcd1234"
+insatnce_type = "r5.2xlarge"
+
+tags = Name = "pathnext"
+   evinorment = "traning"
+   Ownwer = "PathnexStudent"
+}
+
+kubernetes 
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+name: pathnex-deployment
+spec:
+replicas: 2
+selector:
+matchLabels:
+app: pathnex-app
+template:
+metadata:
+labels:
+app: pathnex-app
+
+spec:
+containers:
+name: app
+image: nginx
+ports:
+- containerPort: 80
+
+
+docker build -t image:v1 .
+docker run -d -p 8000:80 --name coniter image:v1
+
+dokcer file 
+FROM openjdk:17
+
+WORKDIR /app
+
+COPY target/sample-java-app.jar app.jar
+
+EXPOSE 8080
+
+CMD ["java", "-jar", "app.jar"]
